@@ -1,0 +1,12 @@
+{
+    "label": "Run Verilog",
+    "type": "shell",
+    "command": "iverilog -o bubble.vvp bubble.v bubble_tb.v && vvp bubble.vvp",
+    "options": {
+        "shell": {
+            "executable": "cmd.exe",
+            "args": ["/c"]
+        }
+    },
+    "problemMatchers": []
+}
