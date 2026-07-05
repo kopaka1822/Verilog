@@ -3,47 +3,51 @@
 module bubble_tb;
 
 // inputs
-reg  [7:0] a;
-reg  [7:0] b;
+reg [7:0] i0;
+reg [7:0] i1;
+reg [7:0] i2;
+reg [7:0] i3;
 
 // outputs
-wire [7:0] low;
-wire [7:0] high;
+wire [7:0] o0;
+wire [7:0] o1;
+wire [7:0] o2;
+wire [7:0] o3;
 
-bubble bubble_inst( // instance of bubble module
-    .a(a),
-    .b(b),
-    .low(low),
-    .high(high)
+bubble4 bubble4_inst( // instance of bubble4 module
+    .i0(i0),
+    .i1(i1),
+    .i2(i2),
+    .i3(i3),
+    .o0(o0),
+    .o1(o1),
+    .o2(o2),
+    .o3(o3)
 );
 
 initial begin
 
-    $display("Starting simulation");
+    $display("Testing bubble4 module");
+    
+    $display("Descending Input");
+    i0 = 4; i1 = 3; i2 = 2; i3 = 1;
+    #10;
+    $display("%d %d %d %d", o0, o1, o2, o3);
 
-    a = 8;
-    b = 3;
+    $display("Ascending Input");
+    i0 = 1; i1 = 2; i2 = 3; i3 = 4;
+    #10;
+    $display("%d %d %d %d", o0, o1, o2, o3);
 
-    #10; // wait 10 time units
+    $display("Random Input 1 (3 1 4 2)");
+    i0 = 3; i1 = 1; i2 = 4; i3 = 2;
+    #10;
+    $display("%d %d %d %d", o0, o1, o2, o3);
 
-    $display("a=%d b=%d -> low=%d high=%d",
-             a, b, low, high);
-
-    a = 2;
-    b = 9;
-
-    #10; // wait 10 time units
-
-    $display("a=%d b=%d -> low=%d high=%d",
-             a, b, low, high);
-
-    a = 5;
-    b = 5;
-
-    #10; // wait 10 time units
-
-    $display("a=%d b=%d -> low=%d high=%d",
-             a, b, low, high);
+    $display("Random Input 2 (1 3 2 4)");
+    i0 = 1; i1 = 3; i2 = 2; i3 = 4;
+    #10;
+    $display("%d %d %d %d", o0, o1, o2, o3);
 
     $finish;
 end
